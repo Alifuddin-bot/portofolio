@@ -1,401 +1,609 @@
 
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MY PORTOFOLIO</title>
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azmie — Portfolio</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/A.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/A.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/A.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              vogueBg: "#050505" /* Hitam super pekat */,
+              vogueCard: "#0f0f0f" /* Hitam kontras medium */,
+              vogueGold: "#d4af37" /* Emas premium */,
+              vogueWhite: "#ffffff" /* Putih murni */,
+              vogueTextMuted: "#888888" /* Abu-abu teks tipis */,
+            },
+            fontFamily: {
+              editorial: ["Playfair Display", "Georgia", "serif"],
+              monoSpace: ["Courier New", "Courier", "monospace"],
+              sansCore: ["Plus Jakarta Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Premium Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
-<body class="bg-black text-white p-4">
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #050505;
+        color: #ffffff;
+      }
+      /* Custom elegant cursor tracking line for immersive view */
+      .deco-line {
+        position: relative;
+      }
+      .deco-line::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, #d4af37 0%, transparent 100%);
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-vogueGold selection:text-black overflow-x-hidden">
+    <!-- Header / Top Bar (Asymmetric Minimalist) -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-vogueBg/70 backdrop-blur-md border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+        <div>
+          <a
+            href="#home"
+            class="font-editorial text-2xl font-bold tracking-tighter text-white hover:text-vogueGold transition-colors"
+          >
+            UL<span class="text-vogueGold"> . </span>AZ
+          </a>
+        </div>
 
-    <!-- NAVBAR -->
-    <header class="flex justify-between items-center px-5 sm:px-8 md:px-10 py-4 bg-black/40 sticky top-0 backdrop-blur z-50">
-        <h2 class="text-2xl sm:text-2xl md:text-4xl font-bold">
-            Alifuddin, <span class="text-purple-400">Ulul Azmi.</span>
-        </h2>
-
-        <nav class="hidden md:flex space-x-6">
-            <a href="#home" class="text-xl hover:text-purple-400">Home</a>
-            <a href="#about" class="text-xl hover:text-purple-400">About</a>
-            <a href="#skills" class="text-xl hover:text-purple-400">Skills</a>
-            <a href="#project" class="text-xl hover:text-purple-400">Project</a>
-            <a href="#contact" class="text-xl hover:text-purple-400">Contact</a>
+        <!-- Navigation Link Grid Pattern -->
+        <nav
+          class="hidden md:flex items-center gap-12 text-[11px] font-medium tracking-[0.25em] uppercase text-vogueTextMuted"
+        >
+          <a href="#about" class="hover:text-vogueWhite transition-colors relative group py-2">
+            TENTANG
+            <span
+              class="absolute bottom-0 left-0 w-0 h-[1px] bg-vogueGold group-hover:w-full transition-all duration-300"
+            ></span>
+          </a>
+          <a href="#interests" class="hover:text-vogueWhite transition-colors relative group py-2">
+            MINAT
+            <span
+              class="absolute bottom-0 left-0 w-0 h-[1px] bg-vogueGold group-hover:w-full transition-all duration-300"
+            ></span>
+          </a>
+          <a href="#projects" class="hover:text-vogueWhite transition-colors relative group py-2">
+            PROYEK
+            <span
+              class="absolute bottom-0 left-0 w-0 h-[1px] bg-vogueGold group-hover:w-full transition-all duration-300"
+            ></span>
+          </a>
+          <a href="#contact" class="hover:text-vogueWhite transition-colors relative group py-2">
+            KONTAK
+            <span
+              class="absolute bottom-0 left-0 w-0 h-[1px] bg-vogueGold group-hover:w-full transition-all duration-300"
+            ></span>
+          </a>
         </nav>
 
-        <button id="menuBtn" class="md:hidden text-3xl">☰</button>
+        <div class="text-[10px] tracking-[0.3em] text-vogueGold border border-vogueGold/30 px-3 py-1.5 hidden sm:block">
+          STUDENT // PROGRAMMER AMATIR
+        </div>
+      </div>
     </header>
 
-    <!-- MOBILE MENU -->
-    <div id="mobileMenu" class="hidden md:hidden bg-black/90 backdrop-blur px-6 py-6 space-y-4">
-        <a href="#home" class="block text-lg hover:text-purple-400">Home</a>
-        <a href="#about" class="block text-lg hover:text-purple-400">About</a>
-        <a href="#skills" class="block text-lg hover:text-purple-400">Skills</a>
-        <a href="#project" class="block text-lg hover:text-purple-400">Project</a>
-        <a href="#contact" class="block text-lg hover:text-purple-400">Contact</a>
-    </div>
+    <!-- Main Dynamic Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-24 border-b border-white/5 relative overflow-hidden">
+      <!-- Background Abstract Elements (Simulated Editorial Grid Lines) -->
+      <div class="absolute inset-y-0 left-1/4 w-[1px] bg-white/[0.02] hidden lg:block"></div>
+      <div class="absolute inset-y-0 left-2/4 w-[1px] bg-white/[0.02] hidden lg:block"></div>
+      <div class="absolute inset-y-0 left-3/4 w-[1px] bg-white/[0.02] hidden lg:block"></div>
 
-    <!-- HOME -->
-    <section id="home" class="min-h-screen flex flex-col-reverse md:flex-row items-center justify-center md:justify-between px-6 sm:px-10 md:px-[10%] lg:px-[13%] gap-10">
+      <div class="max-w-7xl mx-auto px-6 w-full py-12 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <h1
+              class="font-editorial text-5xl md:text-7xl lg:text-8xl font-normal leading-[1.05] tracking-tight mb-6 text-white"
+            >
+              Hii world <br />
+              I'm <span class="font-light italic text-vogueGold">Alifudin Ulul Azmi.</span>
+            </h1>
 
-        <div class="text-center md:text-left">
-            <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-3 text-purple-400">
-                Hi, I'm
+            <p class="text-vogueTextMuted text-base md:text-lg max-w-xl font-light leading-relaxed mb-12">
+              Siswa Kelas 11 dari <span class="text-white font-medium">SMAIT HSI Boarding School</span>. Merajut
+              baris-baris skrip pemrograman amatir menjadi fungsionalitas visual yang bersih dan interaktif.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="#projects"
+                class="px-8 py-4 bg-vogueWhite text-black text-xs font-semibold tracking-[0.2em] uppercase text-center hover:bg-vogueGold hover:text-black transition-all duration-300"
+              >
+                Eksplorasi Karya ↓
+              </a>
+              <a
+                href="#contact"
+                class="px-8 py-4 bg-transparent border border-white/20 text-vogueWhite text-xs font-semibold tracking-[0.2em] uppercase text-center hover:border-vogueGold hover:text-vogueGold transition-all duration-300"
+              >
+                Kirim Pesan
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-4 mt-12 lg:mt-0 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-12"
+          >
+            <div class="font-monoSpace text-[11px] text-vogueTextMuted space-y-4">
+              <div><span class="text-vogueGold">[01]</span> EDUCATIONAL LEVEL/JENJANG: HIGH SCHOOL/SMA</div>
+              <div><span class="text-vogueGold">[02]</span> BASE: PURWOREJO, INDONESIA</div>
+              <div><span class="text-vogueGold">[03]</span> FOCUS: BACKEND LOGIC & FRONT END</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Asymmetric Editorial Layout) -->
+    <section id="about" class="py-32 bg-white text-black relative z-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-12 gap-16 items-start">
+          <!-- Sticky Left Header -->
+          <div class="lg:col-span-4 lg:sticky lg:top-36">
+            <span class="text-[11px] tracking-[0.4em] text-neutral-400 font-semibold block mb-2">01 / BIOGRAPHY</span>
+            <h2 class="font-editorial text-4xl md:text-5xl font-bold tracking-tight mb-6">Tentang <br />Saya.</h2>
+            <div class="w-12 h-[2px] bg-vogueGold"></div>
+          </div>
+
+          <!-- Right Content & Portrait Frame -->
+          <div class="lg:col-span-8 grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+              <div class="relative bg-neutral-100 p-3 border border-neutral-200">
+                <div class="overflow-hidden aspect-[3/4]">
+                  <img
+                    src="images/images_1/fotosaya.jpg"
+                    alt="Abdulloh Profile"
+                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                  />
+                </div>
+                <div class="mt-4 text-center">
+                  <span class="font-editorial text-sm italic font-semibold text-neutral-800">Alifudin Ulul Azmi.</span>
+                  <p class="text-[9px] text-neutral-400 tracking-[0.2em] uppercase mt-1">PELAJAR & PROGRAMMER AMATIR</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 flex flex-col justify-center">
+              <h3 class="font-editorial text-xl md:text-2xl font-normal text-neutral-900 leading-relaxed italic mb-6">
+                "Saya tidak mengejar angka tertinggi di kertas ujian, tetapi saya mengejar pemahaman mendalam tentang
+                bagaimana teknologi bekerja dan bagaimana saya bisa menciptakan sesuatu yang bermakna dengan itu."
+              </h3>
+              <p class="text-neutral-600 text-sm md:text-base font-light leading-relaxed space-y-4">
+                Halo! Saya Azmie, seorang siswa kelas 10 di SMAIT HSI Boarding School. Saya memiliki minat yang besar
+                dalam dunia programming dan teknologi. Selain itu, saya juga sangat menyukai gaming sebagai hiburan
+                utama saya.
+                <br /><br />
+                Saya percaya bahwa dengan belajar coding, saya dapat menciptakan sesuatu yang bermanfaat dan
+                menyenangkan. Saya selalu bersemangat untuk mengeksplorasi hal-hal baru dan terus mengembangkan
+                keterampilan saya di bidang teknologi secara berkelanjutan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests Section (Split Typography Blocks) -->
+    <section id="interests" class="py-32 border-b border-white/5 bg-vogueBg">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-20 border-b border-white/5 pb-8 flex flex-col md:flex-row justify-between items-baseline gap-4">
+          <div>
+            <span class="text-[11px] tracking-[0.4em] text-vogueTextMuted block mb-2">02 / INTERACTION</span>
+            <h2 class="font-editorial text-4xl md:text-5xl font-bold tracking-tight">Minat & Fondasi</h2>
+          </div>
+          <div class="text-vogueGold font-monoSpace text-xs uppercase tracking-widest">// Apa yang Saya Kejar</div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Card 1 -->
+          <div
+            class="group p-8 md:p-12 bg-vogueCard border border-white/5 hover:border-vogueGold/40 transition-all duration-500 flex flex-col justify-between min-h-[300px]"
+          >
+            <div>
+              <div class="font-monoSpace text-xs text-vogueGold mb-6">// LOGIC DEV</div>
+              <h3 class="font-editorial text-2xl text-white mb-4 group-hover:text-vogueGold transition-colors">
+                Coding & Programming
+              </h3>
+              <p class="text-vogueTextMuted text-sm font-light leading-relaxed">
+                Passionate dalam menciptakan solusi melalui code. Suka belajar bahasa pemrograman baru dan best
+                practices guna memecahkan masalah komputasi secara elegan.
+              </p>
+            </div>
+            <div
+              class="text-white/20 group-hover:text-vogueGold/40 font-editorial text-5xl font-bold text-right transition-colors select-none"
+            >
+              01
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="group p-8 md:p-12 bg-vogueCard border border-white/5 hover:border-vogueGold/40 transition-all duration-500 flex flex-col justify-between min-h-[300px]"
+          >
+            <div>
+              <div class="font-monoSpace text-xs text-vogueGold mb-6">// FRAMEWORK ART</div>
+              <h3 class="font-editorial text-2xl text-white mb-4 group-hover:text-vogueGold transition-colors">
+                Minimalist Design
+              </h3>
+              <p class="text-vogueTextMuted text-sm font-light leading-relaxed">
+                Percaya pada kekuatan simplicity dan clarity. Lebih suka desain yang elegan, fungsional, berstruktur
+                bersih daripada tata letak kosmetik yang berlebihan.
+              </p>
+            </div>
+            <div
+              class="text-white/20 group-hover:text-vogueGold/40 font-editorial text-5xl font-bold text-right transition-colors select-none"
+            >
+              02
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+     
+<section id="projects" class="min-h-screen px-6 sm:px-10 md:px-[10%] py-16 sm:py-20 bg-vogueBg text-center border-b border-white/5">
+
+    <h2 class="text-3xl sm:text-4xl md:text-5xl font-editorial font-semibold text-vogueGold mb-4">
+        My project.
+    </h2>
+
+    <hr class="border-white/10 my-8 sm:my-10 w-28 mx-auto">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- Card 1 -->
+        <div class="group bg-vogueCard p-5 sm:p-6 border border-white/5 hover:border-vogueGold/40 hover:scale-105 hover:shadow-[0_0_25px_#c9a96e33] transition-all duration-500 cursor-pointer text-center">
+
+            <div class="relative w-full h-44 mb-4 overflow-hidden rounded-lg">
+                <img src="images/images_1/foto buku arab.jpg" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+
+            <h3 class="text-lg sm:text-xl text-vogueGold mb-4 group-hover:text-white transition-colors">
+                Bahasa Arab
             </h3>
 
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">
-                Alifuddin<span class="text-purple-400">_Ulul_Azmi.</span>
-            </h2>
-
-            <hr class="my-3 border-purple-500/40">
-
-            <!-- TYPING TEXT -->
-            <h1 class="text-sm sm:text-base md:text-lg lg:text-2xl mb-3 font-medium text-purple-300 max-w-xl mx-auto md:mx-0 min-h-8">
-                <span id="typing"></span><span class="animate-pulse text-purple-400">|</span>
-            </h1>
-        </div>
-
-        <div>
-            <img src="img/IMG_0338.jpeg"
-                alt="Foto Alifuddin"
-                class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full object-cover shadow-[0_0_25px_#a66bff55] hover:scale-105 hover:shadow-[0_0_35px_#a66bffaa] transition duration-300">
-        </div>
-
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="min-h-screen flex flex-col md:flex-row items-center justify-center md:justify-between px-6 sm:px-10 md:px-[10%] lg:px-[13%] gap-10">
-
-        <img src="img/foto gua.jpeg" class="w-60 sm:w-72 md:w-80 lg:w-96 rounded-xl object-cover" alt="Foto About Me">
-
-        <div class="max-w-xl text-center md:text-left">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-purple-500 mb-4">
-                About Me.
-            </h2>
-
-            <hr class="my-3 border-purple-500/40">
-
-            <p class="text-sm sm:text-base md:text-lg lg:text-2xl text-gray-300 leading-relaxed">
-                Saya adalah seseorang yang menjadikan ngoding sebagai bagian penting dari hidup saya.
-                Setiap baris kode memberi saya cara baru untuk belajar dan berkembang.
-                Ngoding membuat saya merasa tertantang untuk selalu menemukan solusi terbaik.
-                Dari kesalahan kecil hingga proyek besar, semuanya menjadi bagian dari proses saya.
-                Saya menikmati saat-saat ketika ide saya bisa hidup melalui kode yang saya tulis.
-                Dan saya percaya, selama saya terus ngoding, saya akan terus maju dan menjadi lebih baik.
+            <p class="text-vogueTextMuted text-sm sm:text-base mb-5">
+                Di sini adalah project bahasa arab yang berisi vidio
+                vlog bahasa arab menjelaskan hadits dengan bahasa arab,
+                DLL.
             </p>
-        </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="min-h-screen px-6 sm:px-10 md:px-[10%] py-16 sm:py-20 text-center">
-
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-purple-500 mb-4">
-            My Skills.
-        </h2>
-
-        <hr class="border-purple-500 my-8 sm:my-10 w-24 mx-auto">
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-500 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/poto python.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="Python">
-                <p class="text-gray-300 text-sm sm:text-base">
-                    Python adalah bahasa pemrograman yang digunakan untuk membuat berbagai jenis aplikasi.
-                </p>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/poto html.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="HTML">
-                <p class="text-gray-300 text-sm sm:text-base">
-                    HTML digunakan sebagai dasar untuk membangun struktur dan isi sebuah website.
-                </p>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/poto css.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="CSS">
-                <p class="text-gray-300 text-sm sm:text-base">
-                    CSS digunakan agar tampilan website menjadi lebih menarik, rapi, teratur, dan enak dilihat.
-                </p>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/tailwind.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="CSS">
-                <p class="text-gray-300 text-sm sm:text-base">
-
-                    Tailwind CSS digunakan untuk membuat tampilan website menjadi lebih menarik, rapi, dan responsif.
-                </p>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/sql.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="CSS">
-                <p class="text-gray-300 text-sm sm:text-base">
-                    SQL digunakan untuk mengelola, menyimpan, dan mengambil data dari database.
-                </p>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <img src="img/js.png" class="w-32 sm:w-28 md:w-32 mx-auto object-contain mb-4 opacity-90 hover:opacity-100 transition" alt="CSS">
-                <p class="text-gray-300 text-sm sm:text-base">
-                    JavaScript digunakan untuk membuat website menjadi lebih interaktif, dinamis, dan menarik.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- MY PROJECT -->
-    <section id="project" class="min-h-screen px-6 sm:px-10 md:px-[10%] py-16 sm:py-20 bg-black text-center">
-
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-purple-500 mb-4">
-            My Project.
-        </h2>
-
-        <hr class="border-purple-500 my-8 sm:my-10 w-28 mx-auto">
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-
-            <div class="bg-[#0f0f0f] p-5 sm:p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-4 overflow-hidden rounded-lg">
-                    <img src="img/foto buku arab.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Bahasa Arab">
-                </div>
-
-                <h3 class="text-lg sm:text-xl text-purple-400 mb-4">Bahasa Arab</h3>
-
-                <p class="text-gray-300 text-sm sm:text-base mb-5">
-                    Di sini adalah project bahasa arab yang berisi vidio vlog bahasa arab menjelaskan hadits dengan bahasa arab, DLL.
-                </p>
-
-                <a href="B.ARAB.html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition text-sm sm:text-base">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
-                    <img src="img/foto Al Qur'an.png" class="absolute inset-0 w-full h-full object-cover" alt="Al Quran">
-                </div>
-
-                <h3 class="text-xl text-purple-400 mb-7">Tahajji Al-Qur'an & matan</h3>
-
-                <p class="text-gray-300 mb-4">
-                    Tahajji Al-Qur'an, Di sini adalah kumpulan vidio tahajji Al-Qur'an, project poster tahajji Al-Qur'an DLL.
-                </p>
-
-                <a href="TAHAJJI.html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
-                    <img src="img/foto ngoding.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Coding">
-                </div>
-
-                <h3 class="text-xl text-purple-400 mb-7">Kumpulan IT</h3>
-
-                <p class="text-gray-300 mb-4">
-                    Dan di sini adalah beberapa kumpulan kodinganku / beberapa kumpulan projectku.
-                </p>
-
-                <a href="IT.html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center lg:col-start-2">
-                <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
-                    <img src="imga/english.jpg" class="absolute inset-0 w-full h-full object-cover" alt="English">
-                </div>
-
-                <h3 class="text-xl text-purple-400 mb-7">Bahasa Inggris</h3>
-
-                <p class="text-gray-300 mb-4">
-                    Dan di sini adalah beberapa kumpulan project ketika belajar bahasa inggris.
-                </p>
-
-                <a href="english.html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- HOLIDAY PROJECT -->
-    <section id="holiday" class="min-h-screen px-6 sm:px-10 md:px-[10%] py-16 sm:py-20 bg-black text-center">
-
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-purple-500 mb-4">
-            About My Holiday.
-        </h2>
-
-        <hr class="border-purple-500 my-8 sm:my-10 w-28 mx-auto">
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-
-            <div class="bg-[#0f0f0f] p-5 sm:p-6 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-4 overflow-hidden rounded-lg">
-                    <img src="img/holiday 1.png" class="absolute inset-0 w-full h-full object-cover" alt="Holiday Project 1">
-                </div>
-
-                <h3 class="text-lg sm:text-xl text-purple-400 mb-4">Holiday Project 1.</h3>
-
-                <p class="text-gray-300 text-sm sm:text-base mb-5">
-                    Berikut adalah beberapa tugas proyek dari sekolah. Tugas-tugas ini dikerjakan selama masa liburan Holiday Project 1.
-                </p>
-
-                <a href="Holiday Project 1 .html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition text-sm sm:text-base">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
-                    <img src="img/holidy 2.png" class="absolute inset-0 w-full h-full object-cover" alt="Holiday Project 2">
-                </div>
-
-                <h3 class="text-xl text-purple-400 mb-7">Holiday Project 2.</h3>
-
-                <p class="text-gray-300 mb-4">
-                    Berikut adalah beberapa tugas proyek dari sekolah. Tugas-tugas ini dikerjakan selama masa liburan Holiday Project 2.
-                </p>
-
-                <a href="Holiday Project 2 .html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-            <div class="bg-[#0f0f0f] p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 hover:shadow-[0_0_25px_#a66bff55] transition duration-300 cursor-pointer text-center">
-                <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
-                    <img src="img/hol 3.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Holiday Project 3">
-                </div>
-
-                <h3 class="text-xl text-purple-400 mb-7">Holiday Project 3.</h3>
-
-                <p class="text-gray-300 mb-4">
-                    Berikut adalah beberapa tugas proyek dari sekolah. Tugas-tugas ini dikerjakan selama masa liburan Holiday Project 3.
-                </p>
-
-                <a href="Holiday Project 3 .html">
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        See Page
-                    </button>
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="min-h-[70vh] px-5 sm:px-10 md:px-[10%] py-16 md:py-20 bg-black text-center">
-
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-purple-500 mb-4">
-            My Contact
-        </h2>
-
-        <hr class="border-purple-500 my-8 sm:my-10 w-28 mx-auto">
-
-        <div class="flex flex-col gap-4 sm:gap-5 max-w-md w-full mx-auto">
-
-            <a href="https://wa.me/628816586260"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-[#0f0f0f] p-4 sm:p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 transition text-sm sm:text-base">
-
-                📱 WhatsApp:
-                <span class="text-purple-400 block sm:inline">
-                    +62 881-6586-260
-                </span>
+            <a href="halaman/B.ARAB.html">
+                <button class="bg-vogueGold hover:bg-white text-black px-4 py-2 rounded-lg shadow transition text-sm sm:text-base">
+                    See Page
+                </button>
             </a>
-
-            <a href="https://www.instagram.com/mister.nmzv/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-[#0f0f0f] p-4 sm:p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 transition text-sm sm:text-base">
-
-                📸 Instagram:
-                <span class="text-purple-400 block sm:inline">
-                    @mister.nmzv
-                </span>
-            </a>
-
-            <a href="https://www.youtube.com/@AlifuddinUlulAzmi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-[#0f0f0f] p-4 sm:p-5 rounded-xl border border-[#1a0020] hover:border-purple-400 hover:scale-105 transition text-sm sm:text-base">
-
-                ▶️ YouTube:
-                <span class="text-purple-400 block sm:inline">
-                    @AlifuddinUlulAzmi
-                </span>
-            </a>
-
         </div>
+
+        <!-- Card 2 -->
+        <div class="group bg-vogueCard p-5 border border-white/5 hover:border-vogueGold/40 hover:scale-105 hover:shadow-[0_0_25px_#c9a96e33] transition-all duration-500 cursor-pointer text-center">
+
+            <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
+                <img src="images/images_1/foto Al Qur'an.png" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+
+            <h3 class="text-xl text-vogueGold mb-7 group-hover:text-white transition-colors">
+                Tahajji Al-Qur'an & matan
+            </h3>
+
+            <p class="text-vogueTextMuted mb-4">
+                Tahajji Al-Qur'an, Di sini adalah
+                kumpulan vidio tahajji Al-Qur'an,
+                project poster tahajji Al-Qur'an DLL.
+            </p>
+
+            <a href="halaman/TAHAJJI.html">
+                <button class="bg-vogueGold hover:bg-white text-black px-4 py-2 rounded-lg shadow transition">
+                    See Page
+                </button>
+            </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group bg-vogueCard p-5 border border-white/5 hover:border-vogueGold/40 hover:scale-105 hover:shadow-[0_0_25px_#c9a96e33] transition-all duration-500 cursor-pointer text-center">
+
+            <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
+                <img src="images/images_1/foto ngoding.jpg" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+
+            <h3 class="text-xl text-vogueGold mb-7 group-hover:text-white transition-colors">
+                Kumpulan IT
+            </h3>
+
+            <p class="text-vogueTextMuted mb-4">
+                Dan di sini adalah beberapa
+                kumpulan kodinganku / beberapa
+                kumpulan projectku.
+            </p>
+
+            <a href="halaman/IT.html">
+                <button class="bg-vogueGold hover:bg-white text-black px-4 py-2 rounded-lg shadow transition">
+                    See Page
+                </button>
+            </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group bg-vogueCard p-5 border border-white/5 hover:border-vogueGold/40 hover:scale-105 hover:shadow-[0_0_25px_#c9a96e33] transition-all duration-500 cursor-pointer text-center lg:col-start-2">
+
+            <div class="relative w-full h-44 mb-3 overflow-hidden rounded-lg">
+                <img src="images/images_1/english.jpg" class="absolute inset-0 w-full h-full object-cover">
+            </div>
+
+            <h3 class="text-xl text-vogueGold mb-7 group-hover:text-white transition-colors">
+                Bahasa Inggris
+            </h3>
+
+            <p class="text-vogueTextMuted mb-4">
+                Dan di sini adalah beberapa
+                kumpulan project ketika belajar
+                bahasa inggris.
+            </p>
+
+            <a href="halaman/english.html">
+                <button class="bg-vogueGold hover:bg-white text-black px-4 py-2 rounded-lg shadow transition">
+                    See Page
+                </button>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+    
+
+
+    <!-- Technical Stack Matrix Section -->
+    <section class="py-32 border-t border-white/5 bg-[#080808]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4">
+            <span class="text-[11px] tracking-[0.4em] text-vogueTextMuted block mb-2">04 / ARCHITECTURE</span>
+            <h2 class="font-editorial text-3xl md:text-4xl font-bold text-white mb-4">Kemampuan <br />Teknis</h2>
+            <p class="text-vogueTextMuted font-light text-xs md:text-sm leading-relaxed max-w-xs">
+              Kombinasi bahasa pemrograman, alat pengembangan desain, dan pembawaan komunikasi tim kolaboratif.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-8">
+            <!-- Row 1 -->
+            <div
+              class="p-6 bg-vogueCard border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <span class="font-monoSpace text-xs text-vogueGold">// Core Back-End</span>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >Python</span
+                >
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >Django</span
+                >
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >SQL / Database</span
+                >
+              </div>
+            </div>
+            <!-- Row 2 -->
+            <div
+              class="p-6 bg-vogueCard border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <span class="font-monoSpace text-xs text-vogueGold">// Front-End Stack</span>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >Figma</span
+                >
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >HTML & CSS</span
+                >
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-3 py-1 bg-black text-neutral-300 text-[11px] tracking-widest uppercase border border-white/10"
+                  >Bootstrap</span
+                >
+              </div>
+            </div>
+            <!-- Row 3 -->
+            <div
+              class="p-6 bg-vogueCard border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <span class="font-monoSpace text-xs text-vogueGold">// Execution Method</span>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 bg-vogueBg text-vogueGold text-[11px] tracking-widest uppercase border border-vogueGold/20"
+                  >Kerja Tim</span
+                >
+                <span
+                  class="px-3 py-1 bg-vogueBg text-vogueGold text-[11px] tracking-widest uppercase border border-vogueGold/20"
+                  >Slicing Web</span
+                >
+                <span
+                  class="px-3 py-1 bg-vogueBg text-vogueGold text-[11px] tracking-widest uppercase border border-vogueGold/20"
+                  >Problem Solving</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        // MOBILE MENU
-        const menuBtn = document.getElementById("menuBtn");
-        const mobileMenu = document.getElementById("mobileMenu");
 
-        menuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-        });
 
-        // TYPING ANIMATION
-        const texts = [
-            "Great at Qur’an Recitation",
-            "Good with Information Technology",
-            "Web Developer",
-            "Always Learning Something New"
-        ];
 
-        const typing = document.getElementById("typing");
+    <!-- Contact Grid (Clean Panel Layout) -->
+    <section id="contact" class="py-32 bg-white text-black">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-xl mb-16">
+          <span class="text-[11px] tracking-[0.4em] text-neutral-400 font-semibold block mb-2">05 / INTERFACING</span>
+          <h2 class="font-editorial text-4xl md:text-5xl font-bold tracking-tight">Koneksi Langsung.</h2>
+          <p class="text-neutral-500 text-sm mt-4 font-light italic font-editorial">
+            Berikut merupakan beberapa kanal media sosial resmi saya yang dapat diakses:
+          </p>
+        </div>
 
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="mailto:opang8667@gmail.com"
+            class="p-8 border border-neutral-200 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-all duration-500 group flex justify-between items-center"
+          >
+            <div class="flex items-center gap-4">
+              <span class="text-xl group-hover:text-vogueGold"><b>🖂</b></span>
+              <span class="text-xs font-bold tracking-[0.15em] uppercase">Email Connection</span>
+            </div>
+            <span class="text-xs text-neutral-300 group-hover:text-vogueGold">↗</span>
+          </a>
 
-        function typeEffect() {
-            const currentText = texts[textIndex];
+          <a
+            href="https://www.instagram.com/mister.nmzv/"
+            target="_blank"
+            class="p-8 border border-neutral-200 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-all duration-500 group flex justify-between items-center"
+          >
+            <div class="flex items-center gap-4">
+              <span class="text-xl group-hover:text-vogueGold"><i class="fa fa-instagram"></i></span>
+              <span class="text-xs font-bold tracking-[0.15em] uppercase">Instagram</span>
+            </div>
+            <span class="text-xs text-neutral-300 group-hover:text-vogueGold">↗</span>
+          </a>
 
-            if (isDeleting) {
-                charIndex--;
-            } else {
-                charIndex++;
-            }
+          <a
+            href="https://wa.me/628816586260"
+            target="_blank"
+            class="p-8 border border-neutral-200 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-all duration-500 group flex justify-between items-center"
+          >
+            <div class="flex items-center gap-4">
+              <span class="text-xl group-hover:text-vogueGold"><i class="fa fa-whatsapp"></i></span>
+              <span class="text-xs font-bold tracking-[0.15em] uppercase">WhatsApp Chat</span>
+            </div>
+            <span class="text-xs text-neutral-300 group-hover:text-vogueGold">↗</span>
+          </a>
 
-            typing.textContent = currentText.substring(0, charIndex);
+          <a
+            href="https://github.com/Alifuddin-bot/"
+            target="_blank"
+            class="p-8 border border-neutral-200 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-all duration-500 group flex justify-between items-center"
+          >
+            <div class="flex items-center gap-4">
+              <span class="text-xl group-hover:text-vogueGold"><i class="fa fa-github"></i></span>
+              <span class="text-xs font-bold tracking-[0.15em] uppercase">GitHub Code Base</span>
+            </div>
+            <span class="text-xs text-neutral-300 group-hover:text-vogueGold">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-            let speed = isDeleting ? 45 : 100;
 
-            if (!isDeleting && charIndex === currentText.length) {
-                isDeleting = true;
-                speed = 1500;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
-                speed = 500;
-            }
 
-            setTimeout(typeEffect, speed);
-        }
 
-        typeEffect();
-    </script>
+    <!-- Structural High-End Footer -->
+    <footer class="bg-black text-white border-t border-white/5 py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-white/5 pb-16">
+          <div class="md:col-span-4">
+            <h3 class="font-editorial text-2xl font-bold tracking-tight text-vogueGold mb-4">ALIFUDIN ULUL AZMI.</h3>
+            <p class="text-vogueTextMuted text-xs font-light leading-relaxed max-w-sm">
+              Siswa aktif jenjang SMAIT HSI Boarding School berkompetensi adaptif terhadap ilmu rekayasa teknologi
+              informasi digital secara global.
+            </p>
+          </div>
 
-</body>
+          <!-- Dataset Block 1 -->
+          <div class="md:col-span-3">
+            <h4 class="text-[10px] tracking-[0.25em] uppercase font-bold text-vogueGold mb-4">// DOMISILI</h4>
+            <ul class="space-y-2 text-vogueTextMuted text-xs font-light font-monoSpace">
+              <li>Nama Paspor: Azmie.</li>
+              <li>Jenjang Pendidikan: SMA</li>
+              <li>Asal: Pemalang Ulujami</li>
+            </ul>
+          </div>
+
+          <!-- Dataset Block 2 -->
+          <div class="md:col-span-3">
+            <h4 class="text-[10px] tracking-[0.25em] uppercase font-bold text-vogueGold mb-4">// INFORMASI PRIBADI</h4>
+            <ul class="space-y-2 text-vogueTextMuted text-xs font-light font-monoSpace">
+              <li>Kelahiran: pokoknya 2010 dah...</li>
+              <li>Status: Pelajar</li>
+            </ul>
+          </div>
+
+          <!-- Quick Navigation Block -->
+          <div class="md:col-span-2">
+            <h4 class="text-[10px] tracking-[0.25em] uppercase font-bold text-vogueGold mb-4">
+              // TERHUBUNG DENGAN SAYA
+            </h4>
+            <ul class="space-y-2 text-vogueTextMuted text-xs font-light font-monoSpace">
+              <li>🖂 Email</li>
+              <li><i class="fa fa-whatsapp"></i> WhatsApp</li>
+              <li><i class="fa fa-linkedin"></i> LinkedIn</li>
+              <li><i class="fa fa-github"></i> GitHub</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] tracking-[0.3em] text-vogueTextMuted uppercase"
+        >
+          <p>© 2026 ALEFOEDDEN. All rights reserved.</p>
+          <div class="flex gap-6">
+            <a href="#about" class="hover:text-vogueGold transition-colors">BIO</a>
+            <a href="#projects" class="hover:text-vogueGold transition-colors">PROJEK</a>
+            <a href="#contact" class="hover:text-vogueGold transition-colors">LINK</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- Pemanggilan File Javascript Asli Anda -->
+    <script src="script.js"></script>
+  </body>
 </html>
